@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年金融基礎教育進階研習營課程大綱</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 移除 details 預設三角箭頭 */
+        details::-webkit-details-marker {
+            display: none;
+        }
+        details summary {
+            list-style: none;
+        }
+
+        /* 霓虹彩色發光動畫 */
+        @keyframes rainbow-glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.85)) drop-shadow(0 0 20px rgba(244, 63, 94, 0.45)); 
+            }
+            20% { 
+                filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.85)) drop-shadow(0 0 20px rgba(245, 158, 11, 0.45)); 
+            }
+            40% { 
+                filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.85)) drop-shadow(0 0 20px rgba(16, 185, 129, 0.45)); 
+            }
+            60% { 
+                filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.85)) drop-shadow(0 0 20px rgba(6, 182, 212, 0.45)); 
+            }
+            80% { 
+                filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.85)) drop-shadow(0 0 20px rgba(139, 92, 246, 0.45)); 
+            }
+        }
+
+        /* 抖動動畫 */
+        @keyframes jitter {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-1.5px, -1px) rotate(-1deg); }
+            20% { transform: translate(-1px, 1px) rotate(1deg); }
+            30% { transform: translate(1px, -1px) rotate(0.5deg); }
+            40% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+            50% { transform: translate(1.5px, 1px) rotate(1deg); }
+            60% { transform: translate(-1px, -1.5px) rotate(-1deg); }
+            70% { transform: translate(1px, 1px) rotate(0deg); }
+            80% { transform: translate(-1.5px, 1px) rotate(0.5deg); }
+            90% { transform: translate(1px, -1px) rotate(-0.5deg); }
+        }
+
+        /* 吉祥物滑鼠懸停效果 */
+        .mascot-interactive {
+            transition: transform 0.2s ease-out;
+        }
+        .mascot-interactive:hover {
+            animation: rainbow-glow 4s linear infinite, jitter 0.15s linear infinite;
+            cursor: grab;
+        }
+        .mascot-interactive:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-950">
+
+    <!-- 頁首 Header (官方學術研討會風格) -->
+    <header class="pt-12 pb-6 px-4">
+        <div class="max-w-4xl mx-auto bg-white border border-slate-200/80 rounded-2xl p-6 md:p-10 text-center relative shadow-sm">
+            
+            <!-- 主辦單位標籤 -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-700 rounded-full text-xs font-semibold tracking-wider mb-4 border border-slate-200">
+                <i class="fa-solid fa-building-columns text-slate-500"></i> 金融監督管理委員會
+            </div>
+
+            <div class="block text-xs text-emerald-700 font-bold tracking-widest uppercase mb-2">
+                2026 Advanced Financial Education Seminar
+            </div>
+            
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 mb-4">
+                金融基礎教育進階研習營 <span class="text-emerald-600">課程大綱</span>
+            </h1>
+            
+            <div class="w-16 h-1 bg-emerald-500 mx-auto mb-5 rounded-full"></div>
+            
+            <p class="text-xs md:text-sm text-slate-500 inline-flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-lg border border-slate-200/60">
+                <i class="fa-solid fa-user-tie text-slate-400"></i>
+                <span class="font-bold text-slate-700">講師：新北市立雙溪高級中學 邱俐瑜</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-4xl mx-auto px-4 py-6 w-full">
+        <!-- 核心內容卡片 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-10 shadow-sm mb-12">
+
+            <!-- 標題說明區 -->
+            <div class="mb-8 border-b border-slate-100 pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2.5">
+                        <i class="fa-solid fa-folder-open text-emerald-600"></i>
+                        研習主題與課程教材架構
+                    </h2>
+                    <p class="text-slate-400 text-xs mt-1.5">
+                        本大綱單元提供詳盡的教學策略與評量設計。
+                    </p>
+                </div>
+                <!-- 展開/收合控制按鈕 -->
+                <button id="toggle-all-btn" class="text-xs font-semibold text-slate-600 hover:text-emerald-600 border border-slate-200 hover:border-emerald-200 px-3 py-1.5 bg-slate-50 rounded-lg transition-colors flex items-center justify-center gap-1.5 self-start sm:self-auto">
+                    <i class="fa-solid fa-minimize"></i>
+                    <span>全部收合</span>
+                </button>
+            </div>
+
+            <!-- 時間軸容器 (簡約專業線條) -->
+            <div class="relative border-l border-slate-200 ml-3 md:ml-6 space-y-6 pb-4">
+                
+                <!-- 09:00~09:30 報到 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-[5.5px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-white"></span>
+                    <div class="flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200/60 w-fit">
+                            <i class="fa-regular fa-clock mr-1.5"></i> 09:00 ~ 09:30
+                        </span>
+                        <h3 class="text-sm font-semibold text-slate-500">學員報到、領取課堂研習講義</h3>
+                    </div>
+                </div>
+
+                <!-- 09:30~10:00 課程架構與資源運用 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-1.5 top-2 z-10 flex h-3 w-3 items-center justify-center rounded-full bg-emerald-600 ring-4 ring-white"></span>
+                    <details class="course-details border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm transition-all duration-200 hover:border-slate-300" open>
+                        <summary class="flex justify-between items-center font-semibold px-5 py-4 bg-slate-50/80 border-b border-slate-200/80 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] text-emerald-700 font-bold tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-compass"></i> 09:30 ~ 10:00 · 課程導論
+                                </span>
+                                <span class="text-base text-slate-900 font-bold">金融基礎教育架構分析與教材資源運用</span>
+                            </div>
+                            <span class="text-slate-400 text-xs ml-2"><i class="fa-solid fa-chevron-down transition-transform duration-200"></i></span>
+                        </summary>
+                        <div class="p-5 text-slate-600 space-y-4 text-sm leading-relaxed">
+                            <p class="text-emerald-800 font-medium border-l-2 border-emerald-500 pl-3 bg-emerald-50/30 py-1.5 rounded-r">
+                                核心導向：緊扣 108 課綱與金融素養指標，確保教學創新不偏離本質。
+                            </p>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-route text-slate-400"></i> 教學地圖核心觀念</h4>
+                                <p>金融教育的核心目標在於培養學生的「財務健全度（Financial Well-being）」。108 課綱著重於培養<strong>「消費抉擇」、「儲蓄與信用維護」、「投資風險評估」及「消費者權益防範」</strong>等四大日常素養能力，而非死記繁複名詞。</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5"><i class="fa-solid fa-link text-slate-400"></i> 推薦官方資源庫</h4>
+                                <a href="https://rm.ib.gov.tw/pages/FKLearning_new.aspx?Dir=010000000000000000" target="_blank" class="text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1.5 font-bold text-xs">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> 風險管理與保險教育推廣入口網－金融基礎教育
+                                </a>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- 10:00~11:00 SEL 結合 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-1.5 top-2 z-10 flex h-3 w-3 items-center justify-center rounded-full bg-slate-700 ring-4 ring-white"></span>
+                    <details class="course-details border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm transition-all duration-200 hover:border-slate-300" open>
+                        <summary class="flex justify-between items-center font-semibold px-5 py-4 bg-slate-50/80 border-b border-slate-200/80 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] text-slate-700 font-bold tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-gears"></i> 10:00 ~ 11:00 · 教學創新 I
+                                </span>
+                                <span class="text-base text-slate-900 font-bold">金融基礎教育結合社會情緒學習 (SEL)</span>
+                            </div>
+                            <span class="text-slate-400 text-xs ml-2"><i class="fa-solid fa-chevron-down transition-transform duration-200"></i></span>
+                        </summary>
+                        <div class="p-5 text-slate-600 space-y-4 text-sm leading-relaxed">
+                            <p class="text-slate-800 font-medium border-l-2 border-slate-500 pl-3 bg-slate-50 py-1.5 rounded-r">
+                                情境切入：理財決策往往受情緒與同儕影響，引入 SEL 有助於提升決策品質。
+                            </p>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-sliders text-slate-400"></i> 為什麼金融教育需要 SEL？</h4>
+                                <p>消費決策在本質上是一個情緒調節問題。引入 SEL 教導學生從「自我覺察（如衝動消費）」與「人際關係（如跟風消費的同儕壓力）」出發，將抽象的金融概念與學生的真實生活經驗進行深度連結。</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5"><i class="fa-regular fa-clipboard text-slate-400"></i> 課堂經典實作活動：【情緒記帳法】</h4>
+                                <p class="mb-2 text-xs text-slate-500">引導學生透過「情緒記帳」改變不自覺的消費習慣：</p>
+                                <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-600 bg-white p-3 rounded border border-slate-200/60">
+                                    <li>詳實記錄消費金額與品項。</li>
+                                    <li>標記<strong>「購買當下的心理狀態」</strong>（如：無聊、焦慮、跟風、興奮）。</li>
+                                    <li>一週後回顧滿意度（1-5 星分），辨識出哪些消費屬於解決「情緒飢餓」的非理性支出。</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- 11:00~12:00 因材網時空學園 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-1.5 top-2 z-10 flex h-3 w-3 items-center justify-center rounded-full bg-slate-700 ring-4 ring-white"></span>
+                    <details class="course-details border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm transition-all duration-200 hover:border-slate-300" open>
+                        <summary class="flex justify-between items-center font-semibold px-5 py-4 bg-slate-50/80 border-b border-slate-200/80 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] text-slate-700 font-bold tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-laptop-code"></i> 11:00 ~ 12:00 · 教學創新 II
+                                </span>
+                                <span class="text-base text-slate-900 font-bold">金融基礎教育結合因材網「時空學園」</span>
+                            </div>
+                            <span class="text-slate-400 text-xs ml-2"><i class="fa-solid fa-chevron-down transition-transform duration-200"></i></span>
+                        </summary>
+                        <div class="p-5 text-slate-600 space-y-4 text-sm leading-relaxed">
+                            <p class="text-slate-800 font-medium border-l-2 border-slate-500 pl-3 bg-slate-50 py-1.5 rounded-r">
+                                科技輔助教學：運用數位情境解題與遊戲化平臺，有效驅動學習動機。
+                            </p>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-circle-nodes text-slate-400"></i> 平臺應用定位</h4>
+                                <p>「時空學園」是教育部主推的情境式遊戲解題平臺。本單元展示如何利用此平臺將金融概念（如利息、風險）包裝成遊戲任務，與前一節的 SEL（情感層面）相輔相成，形成「一柔（情感）一剛（科技）」的創新雙軌示範。</p>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5"><i class="fa-solid fa-link text-slate-400"></i> 官方學習平臺連結</h4>
+                                <a href="https://sites.google.com/aiv.com.tw/time-warrior-academy/" target="_blank" class="text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1.5 font-bold text-xs">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> 時空學園- 素養解題卡片遊戲
+                                </a>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- 12:00~13:00 午餐 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-[5.5px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-white"></span>
+                    <div class="flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200/60 w-fit">
+                            <i class="fa-solid fa-utensils mr-1.5 text-slate-400"></i> 12:00 ~ 13:00
+                        </span>
+                        <h3 class="text-sm font-semibold text-slate-500">午餐與中午休息時間</h3>
+                    </div>
+                </div>
+
+                <!-- 13:00~13:40 創新課程設計與 AI 工作流 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-1.5 top-2 z-10 flex h-3 w-3 items-center justify-center rounded-full bg-slate-700 ring-4 ring-white"></span>
+                    <details class="course-details border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm transition-all duration-200 hover:border-slate-300" open>
+                        <summary class="flex justify-between items-center font-semibold px-5 py-4 bg-slate-50/80 border-b border-slate-200/80 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] text-slate-700 font-bold tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt"></i> 13:00 ~ 13:40 · 工具協作
+                                </span>
+                                <span class="text-base text-slate-900 font-bold">創新課程設計步驟規劃與探究式策略運用</span>
+                            </div>
+                            <span class="text-slate-400 text-xs ml-2"><i class="fa-solid fa-chevron-down transition-transform duration-200"></i></span>
+                        </summary>
+                        <div class="p-5 text-slate-600 space-y-4 text-sm leading-relaxed">
+                            <p class="text-slate-800 font-medium border-l-2 border-slate-500 pl-3 bg-slate-50 py-1.5 rounded-r">
+                                備課賦能：提供結構化探究思維（ORID）與生成式 AI 工作流，降低教案編寫門檻。
+                            </p>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-pen-ruler text-slate-400"></i> 探究式提問：ORID 焦點討論法</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                        <span class="font-bold text-slate-700 block mb-1">O (Objective 客觀事實)</span>
+                                        「在案例中，你看到了哪些關鍵的收支與債務數字？」
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                        <span class="font-bold text-slate-700 block mb-1">R (Reflective 情緒反應)</span>
+                                        「如果你是他，當面臨卡費超支時，你會有什麼情緒反應？」
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                        <span class="font-bold text-slate-700 block mb-1">I (Interpretive 詮釋發現)</span>
+                                        「長遠來看，過度消費會對他的生活與信用度帶來什麼影響？」
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-100">
+                                        <span class="font-bold text-slate-700 block mb-1">D (Decisional 行動決定)</span>
+                                        「我們能為他制定出哪三條『理性消費管理守則』？」
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1 flex items-center gap-2"><i class="fa-solid fa-robot text-slate-400"></i> AI 工作流協作</h4>
+                                <p>教導學員利用生成式 AI 作為協作夥伴，快速產出符合課綱標準之教學大綱與情境脈絡，大幅節省備課時間，使教師得以將精力專注於教學活動引導之品質精進。</p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- 13:40~15:30 討論與實踐 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-1.5 top-2 z-10 flex h-3 w-3 items-center justify-center rounded-full bg-slate-700 ring-4 ring-white"></span>
+                    <details class="course-details border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm transition-all duration-200 hover:border-slate-300" open>
+                        <summary class="flex justify-between items-center font-semibold px-5 py-4 bg-slate-50/80 border-b border-slate-200/80 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] text-slate-700 font-bold tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-people-group"></i> 13:40 ~ 15:30 · 實作沙盒
+                                </span>
+                                <span class="text-base text-slate-900 font-bold">金融基礎教育創新課程設計討論與實踐</span>
+                            </div>
+                            <span class="text-slate-400 text-xs ml-2"><i class="fa-solid fa-chevron-down transition-transform duration-200"></i></span>
+                        </summary>
+                        <div class="p-5 text-slate-600 space-y-4 text-sm leading-relaxed">
+                            <p class="text-slate-800 font-medium border-l-2 border-slate-500 pl-3 bg-slate-50 py-1.5 rounded-r">
+                                做中學（Learning by doing）：學員分組進行教案共創與實作。
+                            </p>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs">
+                                <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                                    <i class="fa-regular fa-square-check text-slate-500"></i> 微教案設計評量指標
+                                </h4>
+                                <ul class="list-decimal list-inside space-y-2 text-slate-600">
+                                    <li><strong>核心主題：</strong>是否對應明確之金融素養指標（如數位支付、防範詐騙、利息風險）。</li>
+                                    <li><strong>情境脈絡設計：</strong>是否具備貼近學生日常生活的實際角色情境。</li>
+                                    <li><strong>探究提問設計：</strong>是否活用 ORID 架構引導學生主動思考而非直接給予答案。</li>
+                                    <li><strong>課堂活動評量：</strong>是否包含可檢驗學習成效之評量設計。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- 15:30~16:30 試教與分享 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-1.5 top-2 z-10 flex h-3 w-3 items-center justify-center rounded-full bg-slate-700 ring-4 ring-white"></span>
+                    <details class="course-details border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm transition-all duration-200 hover:border-slate-300" open>
+                        <summary class="flex justify-between items-center font-semibold px-5 py-4 bg-slate-50/80 border-b border-slate-200/80 cursor-pointer select-none hover:bg-slate-50 transition-colors">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-[10px] text-slate-700 font-bold tracking-wider flex items-center gap-1.5">
+                                    <i class="fa-solid fa-person-chalkboard"></i> 15:30 ~ 16:30 · 專業發表
+                                </span>
+                                <span class="text-base text-slate-900 font-bold">金融基礎教育創新課程設計試教與分享</span>
+                            </div>
+                            <span class="text-slate-400 text-xs ml-2"><i class="fa-solid fa-chevron-down transition-transform duration-200"></i></span>
+                        </summary>
+                        <div class="p-5 text-slate-600 space-y-4 text-sm leading-relaxed">
+                            <p class="text-slate-800 font-medium border-l-2 border-slate-500 pl-3 bg-slate-50 py-1.5 rounded-r">
+                                專業迭代：透過同儕發表與講師即時回饋，持續優化課程模組設計。
+                            </p>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1.5 flex items-center gap-2"><i class="fa-solid fa-comments text-slate-400"></i> 小組成果演示</h4>
+                                <p class="text-slate-600 mb-2">安排各組學員進行教學設計演示，由講師及現場同行進行雙向評估與建議。研習結束時，每位教師皆能取得多組具實踐價值的教案原型。</p>
+                                <span class="text-xs text-slate-400 font-semibold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-clock"></i> 規劃分 4 組，每組 15 分鐘（含發表與即時同儕回饋）
+                                </span>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- 16:30 賦歸 -->
+                <div class="relative pl-6 md:pl-8">
+                    <span class="absolute -left-[5.5px] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-300 ring-4 ring-white"></span>
+                    <div class="flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200/60 w-fit">
+                            <i class="fa-solid fa-house mr-1.5 text-slate-400"></i> 16:30 ~
+                        </span>
+                        <h3 class="text-sm font-semibold text-slate-500">賦歸 / 研習圓滿結束</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁尾 Footer (官方學術規格) -->
+    <footer class="bg-white text-slate-400 py-12 text-center border-t border-slate-200">
+        <div class="max-w-md mx-auto px-4 flex flex-col items-center gap-5">
+            <!-- 講師專業連結 -->
+            <a href="https://www.facebook.com/happyliyuchilltiger/" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="group inline-flex items-center gap-2.5 text-slate-600 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold transition-all shadow-sm">
+                <i class="fa-brands fa-facebook text-base text-[#1877F2]"></i>
+                <span>快樂鯉魚秋老虎</span>
+            </a>
+            
+            <!-- 版權與免責宣告 -->
+            <p class="text-[10px] text-slate-400 font-mono tracking-wider uppercase">
+                Copyright © Liyuchiutiger Gongminshen
+            </p>
+        </div>
+    </footer>
+
+    <!-- 吉祥物 LiyuChillGuy 懸浮容器 -->
+    <div id="mascot-container" class="fixed bottom-6 left-6 z-50 select-none touch-none" style="width: 90px; height: 90px;">
+        <div class="relative group w-full h-full">
+            <!-- 移動與操作提示標籤 -->
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] px-2 py-1 rounded shadow-md opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap z-50">
+                可任意拖曳移動我
+            </div>
+            <!-- 吉祥物圖像 -->
+            <img src="image/LiyuChillGuy.svg" 
+                 alt="LiyuChillGuy" 
+                 id="mascot-img"
+                 class="mascot-interactive w-full h-full object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.1)]"
+                 draggable="false" />
+        </div>
+    </div>
+
+    <!-- 腳本處理：細部 UI 互動與吉祥物拖曳 -->
+    <script>
+        // --- 1. 一鍵摺疊與展開大綱功能 ---
+        const toggleAllBtn = document.getElementById('toggle-all-btn');
+        const allDetails = document.querySelectorAll('.course-details');
+        
+        toggleAllBtn.addEventListener('click', () => {
+            // 檢查當前是否有任一 details 是展開的
+            const anyOpen = Array.from(allDetails).some(detail => detail.open);
+            
+            allDetails.forEach(detail => {
+                detail.open = !anyOpen;
+            });
+
+            // 更新按鈕文字與圖示
+            if (anyOpen) {
+                toggleAllBtn.innerHTML = '<i class="fa-solid fa-expand"></i><span>全部展開</span>';
+            } else {
+                toggleAllBtn.innerHTML = '<i class="fa-solid fa-minimize"></i><span>全部收合</span>';
+            }
+        });
+
+        // 監聽個別 details 的手動切換，動態同步「一鍵控制鈕」狀態
+        allDetails.forEach(detail => {
+            detail.addEventListener('toggle', () => {
+                const anyOpen = Array.from(allDetails).some(d => d.open);
+                if (anyOpen) {
+                    toggleAllBtn.innerHTML = '<i class="fa-solid fa-minimize"></i><span>全部收合</span>';
+                } else {
+                    toggleAllBtn.innerHTML = '<i class="fa-solid fa-expand"></i><span>全部展開</span>';
+                }
+            });
+        });
+
+
+        // --- 2. 吉祥物 LiyuChillGuy 拖曳功能實作 ---
+        const mascot = document.getElementById('mascot-container');
+        let isDragging = false;
+        let startX, startY;
+        let initialX, initialY;
+
+        // 滑鼠事件
+        mascot.addEventListener('mousedown', dragStart);
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', dragEnd);
+
+        // 觸控行動裝置事件
+        mascot.addEventListener('touchstart', dragStart, { passive: true });
+        document.addEventListener('touchmove', drag, { passive: false });
+        document.addEventListener('touchend', dragEnd);
+
+        function dragStart(e) {
+            // 防止點擊連結或特殊操作干擾
+            if (e.type === 'touchstart') {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            } else {
+                startX = e.clientX;
+                startY = e.clientY;
+            }
+
+            const rect = mascot.getBoundingClientRect();
+            initialX = rect.left;
+            initialY = rect.top;
+
+            // 調整定位模式為依據絕對座標 px，避免原先 tailwind 'bottom-6 left-6' 的限制
+            mascot.style.bottom = 'auto';
+            mascot.style.right = 'auto';
+            mascot.style.left = `${initialX}px`;
+            mascot.style.top = `${initialY}px`;
+
+            isDragging = true;
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+
+            // 防止觸控時網頁跟著滾動
+            if (e.type === 'touchmove') {
+                e.preventDefault();
+            }
+
+            let currentX, currentY;
+            if (e.type === 'touchmove') {
+                currentX = e.touches[0].clientX;
+                currentY = e.touches[0].clientY;
+            } else {
+                currentX = e.clientX;
+                currentY = e.clientY;
+            }
+
+            const dx = currentX - startX;
+            const dy = currentY - startY;
+
+            let nextX = initialX + dx;
+            let nextY = initialY + dy;
+
+            // 視窗邊界限制（防止吉祥物超出畫面外消失）
+            const width = mascot.offsetWidth;
+            const height = mascot.offsetHeight;
+            const maxX = window.innerWidth - width;
+            const maxY = window.innerHeight - height;
+
+            nextX = Math.max(0, Math.min(nextX, maxX));
+            nextY = Math.max(0, Math.min(nextY, maxY));
+
+            mascot.style.left = `${nextX}px`;
+            mascot.style.top = `${nextY}px`;
+        }
+
+        function dragEnd() {
+            isDragging = false;
+        }
+    </script>
+</body>
+</html>
